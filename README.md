@@ -1,60 +1,42 @@
 # Cabe no bolso?
 
-Site de viagens que responde uma pergunta: **a minha viagem cabe no meu orçamento?**
-A pessoa informa origem, destino, datas, orçamento e interesses. O site busca preços reais de passagem e hotel, estima o resto com IA e diz se **cabe**, **cabe com ajustes** ou **não cabe**, com alternativas para caber (outro mês, menos noites, hotel mais simples).
+Aplicação web full stack que responde a uma pergunta: **a minha viagem cabe no meu orçamento?**
 
-Projeto 3 de Tecnologias Web (Insper, 2026/2). Integrantes: André, Felipe e Henrique.
+A partir de origem, destino, datas, orçamento e interesses, o sistema busca preços de passagem e hotel, estima os demais gastos com IA e indica se a viagem **cabe**, **cabe com ajustes** ou **não cabe**, sugerindo alternativas (outro mês, menos noites ou hotel mais simples).
 
-| | |
+**Aplicação publicada:** https://cabe-no-bolso-site.onrender.com
+(o servidor gratuito hiberna; o primeiro acesso pode levar cerca de 1 minuto)
+
+Projeto em equipe de Tecnologias Web (Insper, 2026/2). Integrantes: André, Felipe e Henrique.
+
+## Destaques técnicos
+
+- **IA com papel delimitado:** o Gemini estima apenas alimentação, passeios e transporte; a soma e o veredito são feitos pelo código.
+- **Integração com APIs externas:** preços do Google obtidos pela SerpApi.
+- **Controle de custo:** cache de 24 horas e limite diário de simulações por usuário.
+- **Testes sem consumo de cota:** respostas salvas em `fixtures/`.
+- **Avaliação quantitativa:** comparação com uma referência de mercado e entre versões de prompt.
+
+## Tecnologias
+
+| Camada | Ferramentas |
 | --- | --- |
-| Deploy | https://cabe-no-bolso-site.onrender.com |
-| Quadro de tarefas | [GitHub Projects](https://github.com/users/decov12/projects/1) |
-| Fluxo de telas | [docs/fluxo-de-telas.md](docs/fluxo-de-telas.md) |
-| API do backend | [docs/api.md](docs/api.md) |
-| Como publicar (Render) | [docs/deploy.md](docs/deploy.md) |
-| Uso de IA no desenvolvimento | [docs/uso-de-ia-no-desenvolvimento.md](docs/uso-de-ia-no-desenvolvimento.md) |
+| Frontend | React, Vite, React Router, Bootstrap, Axios |
+| Backend | Python, Django, Django REST Framework |
+| Banco de dados | PostgreSQL (SQLite em desenvolvimento) |
+| Serviços | SerpApi, Google Gemini |
+| Deploy | Render |
 
-> O servidor gratuito do Render "dorme" depois de 15 minutos sem uso. A primeira chamada pode levar cerca de 1 minuto para acordar.
+## Documentação
 
-## Como funciona
-
-- Passagem, hotel e calendário de preços vêm do Google, pela SerpApi.
-- A IA (Gemini) estima só comida, passeios e transporte.
-- **O código soma tudo e decide o veredito**, não a IA. Todo valor é uma estimativa.
-- Buscas e estimativas ficam 24 horas em cache, e cada pessoa faz até 5 simulações por dia, para não estourar a cota das APIs.
-
-Tecnologias: React (Vite) + Bootstrap, Django REST Framework, PostgreSQL, SerpApi, Gemini, Render.
-
-## Fluxo de telas
+- [Fluxo de telas](docs/fluxo-de-telas.md)
+- [API do backend](docs/api.md)
+- [Serviços de preço e IA](docs/servicos-ia.md)
+- [Deploy](docs/deploy.md)
+- [Uso de IA no desenvolvimento](docs/uso-de-ia-no-desenvolvimento.md)
+- [Quadro de tarefas](https://github.com/users/decov12/projects/1)
 
 ![Fluxo de telas](docs/fluxo-de-telas-desktop.png)
-
-## Cronograma
-
-**Sprint 1 (10/11 a 13/11): experiência principal**
-- [x] Proposta validada, fluxo de telas e quadro de tarefas
-- [x] Repositório criado, com a professora (BarbaraTieko) como colaboradora
-- [x] Projeto Django com DRF
-- [x] Cadastro e login na API
-- [x] Projeto React com Bootstrap e rotas das 7 telas
-- [x] Telas de login e cadastro
-- [x] Busca de voos, hotéis e calendário (SerpApi)
-- [x] Estimativa de gastos (Gemini) e regra do veredito
-- [x] Formulário de simulação e tela de resultado
-
-**Sprint 2 (16/11 a 19/11): histórico, alternativas e deploy**
-- [x] Histórico de simulações e alternativas automáticas
-- [x] Cache de 24 horas e limite diário por usuário
-- [x] Deploy público
-- [ ] Acabamento visual
-- [x] Testes do veredito
-- [x] Validação com a ferramenta de custo de viagem da Nomad (teste de precisão)
-- [x] Comparação de versões do prompt
-
-**Apresentação (24/11, commits até as 09:30)**
-- [x] Resultados no README e exemplo de uso de IA no desenvolvimento
-
-Tarefas detalhadas, com responsável, tamanho e datas, no quadro do GitHub Projects.
 
 ## Resultados
 
